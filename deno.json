@@ -1,0 +1,11 @@
+{
+  "tasks": {
+    "create-index": "deno run -A --env-file src/create-index.ts",
+    "insert-ingredient": "deno run -A --env-file src/insert-ingredient.ts",
+    "semantic-search": "deno run -A --env-file src/semantic-search.ts"
+  },
+  "imports": {
+    "mongodb": "npm:mongodb@^7.0.0",
+    "openai": "npm:openai@^6.9.1"
+  }
+}
