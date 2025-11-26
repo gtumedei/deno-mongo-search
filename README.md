@@ -32,3 +32,9 @@ deno task semantic-search [query]
 ```
 
 A `.env` file with an OpenAI API key is required to generate the embeddings. See `.env.example.`
+
+## Sources and credits
+
+- The Docker setup is basically the same as [mdb-community-search](https://github.com/JohnGUnderwood/mdb-community-search).
+- I read  the official MongoDB [guides](https://www.mongodb.com/docs/atlas/atlas-vector-search/tutorials/vector-search-tutorial) on semantic search but they are very confusing and in some cases just straight up don't work.
+- I wish there was a guide for Mongo that is as well-written as [this one](https://orm.drizzle.team/docs/guides/vector-similarity-search) from Drizzle ORM.
