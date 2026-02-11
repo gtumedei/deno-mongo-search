@@ -1,9 +1,12 @@
 import { client } from "./lib/db.ts"
 
 await client.connect()
-console.log("Creating vector search index")
 const db = client.db("test")
 
+console.log("Creating collection")
+await db.createCollection("ingredients")
+
+console.log("Creating vector search index")
 await db.command({
   createSearchIndexes: "ingredients",
   indexes: [
