@@ -49,7 +49,7 @@ services:
     command: >-
       mongod
       --config /etc/mongod.conf
-      --replSetMember=mongod.search-community:27017
+      --replSetMember=mongod.deno-mongo-search:27017
     ports:
       - "27017:27017"
     volumes:
@@ -60,7 +60,7 @@ services:
       - ./sampledata.archive:/sampledata.archive:ro
       - ./init-mongo.sh:/docker-entrypoint-initdb.d/init-mongo.sh:ro
     networks:
-      - search-community
+      - deno-mongo-search
     healthcheck:
       test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
       interval: 10s
@@ -80,7 +80,7 @@ services:
       - ./mongot.conf:/mongot-community/config.default.yml:ro
       - ./passwordFile:/passwordFile:ro
     networks:
-      - search-community
+      - deno-mongo-search
     depends_on:
       mongod:
         condition: service_healthy
@@ -92,7 +92,7 @@ services:
           "--quiet",
           "--tries=1",
           "--spider",
-          "http://mongot-community.search-community:9946/metrics",
+          "http://mongot-community.deno-mongo-search:9946/metrics",
         ]
       interval: 10s
       timeout: 5s
@@ -105,5 +105,5 @@ volumes:
   mongot_data:
 
 networks:
-  search-community:
-    name: search-community
+  deno-mongo-search:
+    name: deno-mongo-search
